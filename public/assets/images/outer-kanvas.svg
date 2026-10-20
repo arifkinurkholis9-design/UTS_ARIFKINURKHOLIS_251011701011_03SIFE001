@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
+  <rect width="600" height="650" fill="#e9e6df"/>
+  <circle cx="480" cy="125" r="76" fill="#ddd8cb"/>
+  <ellipse cx="300" cy="558" rx="152" ry="22" fill="#ccc8bc"/>
+  <path d="m203 158 56-27 41 35 41-35 56 27 78 90-62 54-43-46v207H230V256l-43 46-62-54z" fill="#697665"/>
+  <path d="m259 131 41 35 41-35-19 65-22 20-22-20z" fill="#828d7d"/>
+  <path d="M294 196h12v239h-12z" fill="#596657"/>
+  <path d="M230 309h58v66h-58zm84 0h58v66h-58z" fill="#5e6b5a"/>
+  <path d="M230 309h58v5h-58zm84 0h58v5h-58z" fill="#aab09e"/>
+  <g fill="#c6c9b8"><circle cx="300" cy="240" r="4"/><circle cx="300" cy="270" r="4"/><circle cx="300" cy="400" r="4"/></g>
+  <text x="300" y="595" text-anchor="middle" fill="#596256" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">CITY OUTERWEAR</text>
+</svg>

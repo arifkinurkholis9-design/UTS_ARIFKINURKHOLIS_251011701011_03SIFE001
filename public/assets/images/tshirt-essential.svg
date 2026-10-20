@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
+  <rect width="600" height="650" fill="#e7eceb"/>
+  <circle cx="120" cy="130" r="60" fill="#d2dfdc"/>
+  <ellipse cx="300" cy="558" rx="145" ry="21" fill="#c8d2ce"/>
+  <path d="m209 166 52-29q39 42 78 0l52 29 91 89-63 65-43-45v185H224V275l-43 45-63-65z" fill="#55766d"/>
+  <path d="M261 137q39 41 78 0l-13 39q-26 23-52 0z" fill="#e7eceb"/>
+  <path d="M224 272h18v188h-18z" fill="#46675f" opacity=".8"/>
+  <path d="M286 193h28v2h-28z" fill="#6d8b83"/>
+  <text x="300" y="595" text-anchor="middle" fill="#53645e" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">EVERYDAY ESSENTIAL</text>
+</svg>

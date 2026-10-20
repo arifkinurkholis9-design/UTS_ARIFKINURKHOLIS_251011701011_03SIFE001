@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
+  <rect width="600" height="650" fill="#e8ece7"/>
+  <circle cx="480" cy="125" r="72" fill="#d7e0d8"/>
+  <ellipse cx="300" cy="558" rx="150" ry="22" fill="#cdd5cc"/>
+  <path d="m205 153 55-27q40 41 80 0l55 27 78 87-62 55-42-42v192H231V253l-42 42-62-55z" fill="#f3f0e7"/>
+  <path d="m260 126 40 36 40-36-17 62-23 20-23-20z" fill="#d9e2d9"/>
+  <g stroke="#759184" stroke-width="5" opacity=".85"><path d="M246 203v222m24-222v222m24-222v222m24-222v222m24-222v222m24-222v222m24-222v222m24-222v222"/></g>
+  <path d="M295 208h10v220h-10z" fill="#d9e2d9"/>
+  <g fill="#f6f3e9"><circle cx="300" cy="250" r="4"/><circle cx="300" cy="285" r="4"/><circle cx="300" cy="320" r="4"/></g>
+  <text x="300" y="595" text-anchor="middle" fill="#566a5d" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">COASTAL STRIPES</text>
+</svg>

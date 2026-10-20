@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
+  <rect width="600" height="650" fill="#e7e8df"/>
+  <circle cx="485" cy="115" r="70" fill="#d4d8cc"/>
+  <ellipse cx="301" cy="558" rx="150" ry="22" fill="#c9cec3"/>
+  <path d="M205 153 260 126l40 35 40-35 56 27 71 89-67 49-31-42v231H232V249l-31 42-67-49z" fill="#c5ad8c"/>
+  <path d="m260 126 40 35-34 51-38-59zm80 0-40 35 34 51 38-59z" fill="#d8c5a6"/>
+  <path d="m300 161-20 36 20 25 20-25z" fill="#f4ecda"/>
+  <path d="M300 222v206" stroke="#a48d70" stroke-width="3"/>
+  <g fill="#f4ecda"><circle cx="300" cy="260" r="4"/><circle cx="300" cy="292" r="4"/><circle cx="300" cy="324" r="4"/><circle cx="300" cy="356" r="4"/></g>
+  <path d="M232 302h52v58h-52" fill="#b49c7c"/>
+  <path d="M229 244h18v186h-18z" fill="#b49c7c" opacity=".7"/>
+  <text x="300" y="605" text-anchor="middle" fill="#5b6358" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">LINEN COLLECTION</text>
+</svg>

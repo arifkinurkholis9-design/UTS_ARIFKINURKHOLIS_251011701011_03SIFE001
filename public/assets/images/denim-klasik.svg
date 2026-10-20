@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
+  <rect width="600" height="650" fill="#e5e9ee"/>
+  <circle cx="480" cy="120" r="70" fill="#d4dce5"/>
+  <ellipse cx="300" cy="558" rx="145" ry="21" fill="#c8d0d9"/>
+  <path d="M202 145h196l-15 138-15 254h-76l-9-202-10 202h-76l-15-254z" fill="#506d8a"/>
+  <path d="M202 145h196l-5 48H207z" fill="#6682a0"/>
+  <path d="M296 193h9v144h-9z" fill="#3e5975"/>
+  <path d="M212 207h57v48h-57zm119 0h57v48h-57z" fill="#587594"/>
+  <path d="M300 195v65" stroke="#b7c6d5" stroke-width="2"/>
+  <path d="M218 207v48m164-48v48" stroke="#8ca0b5" stroke-width="2"/>
+  <text x="300" y="595" text-anchor="middle" fill="#4c6074" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">CLASSIC INDIGO</text>
+</svg>

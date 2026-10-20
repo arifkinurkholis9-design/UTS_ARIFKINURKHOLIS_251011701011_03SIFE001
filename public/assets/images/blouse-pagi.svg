@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">
+  <rect width="600" height="650" fill="#eee8e5"/>
+  <circle cx="490" cy="125" r="72" fill="#e4d8d4"/>
+  <ellipse cx="300" cy="558" rx="150" ry="22" fill="#d4c9c5"/>
+  <path d="m209 153 51-27q40 39 80 0l51 27 83 83-57 62-45-45v117q-72 49-144 0V253l-45 45-57-62z" fill="#c88978"/>
+  <path d="m260 126 40 36 40-36-18 65-22 20-22-20z" fill="#dfaa99"/>
+  <path d="M300 210v159" stroke="#f0c7bb" stroke-width="3"/>
+  <path d="M239 367q61 35 122 0" fill="none" stroke="#a97162" stroke-width="2"/>
+  <g fill="#f4d6cd"><circle cx="300" cy="243" r="4"/><circle cx="300" cy="274" r="4"/><circle cx="300" cy="305" r="4"/></g>
+  <text x="300" y="595" text-anchor="middle" fill="#765950" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">SOFT MORNING</text>
+</svg>
