@@ -12,7 +12,7 @@
                     <p class="text-secondary fs-5 mb-4">Temukan potongan nyaman dan desain yang bertahan lama. Pilihan sederhana untuk menemani cerita harianmu.</p>
                     <div class="d-flex flex-wrap gap-3 mb-4">
                         <a href="#produk" class="btn btn-brand rounded-pill px-4 py-2">Lihat koleksi <span aria-hidden="true">&rarr;</span></a>
-                        <button class="btn btn-outline-dark rounded-pill px-4 py-2" type="button" data-add-to-cart data-product-id="1" data-product-name="Produk favorit">Tambah favorit</button>
+                        <a href="{{ route('about') }}" class="btn btn-outline-dark rounded-pill px-4 py-2">Tentang kami</a>
                     </div>
                     <div class="d-flex flex-wrap gap-4 text-secondary small">
                         <span><strong class="text-dark">24 jam</strong> pengiriman kilat</span>
@@ -102,7 +102,7 @@
                     <div class="col">
                         <article class="card product-card">
                             <a href="{{ route('products.show', $product) }}" class="text-decoration-none">
-                                <img src="{{ asset('assets/images/'.$product->image) }}" class="card-img-top" alt="{{ $product->name }}">
+                                <img src="{{ str_starts_with($product->image, 'products/') ? asset('storage/'.$product->image) : asset('assets/images/'.$product->image) }}" class="card-img-top" alt="{{ $product->name }}">
                             </a>
                             <div class="card-body d-flex flex-column">
                                 <span class="product-category mb-2">{{ $product->category }}</span>
@@ -110,10 +110,7 @@
                                     <a href="{{ route('products.show', $product) }}" class="text-decoration-none text-dark">{{ $product->name }}</a>
                                 </h3>
                                 <p class="product-price mb-3">Rp{{ number_format((float) $product->price, 0, ',', '.') }}</p>
-                                <div class="d-grid gap-2 mt-auto">
-                                    <button type="button" class="btn btn-brand rounded-pill" data-add-to-cart data-product-id="{{ $product->id }}" data-product-name="{{ $product->name }}">Tambah ke keranjang</button>
-                                    <a href="{{ route('products.show', $product) }}" class="btn btn-outline-dark rounded-pill">Lihat detail</a>
-                                </div>
+                                <a href="{{ route('products.show', $product) }}" class="btn btn-outline-dark rounded-pill mt-auto">Lihat detail</a>
                             </div>
                         </article>
                     </div>

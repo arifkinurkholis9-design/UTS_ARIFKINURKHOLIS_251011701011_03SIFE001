@@ -11,7 +11,7 @@
     </nav>
     <div class="row g-4 g-lg-5 align-items-center">
         <div class="col-lg-6">
-            <img class="detail-image" src="{{ asset('assets/images/'.$product->image) }}" alt="{{ $product->name }}">
+            <img class="detail-image" src="{{ str_starts_with($product->image, 'products/') ? asset('storage/'.$product->image) : asset('assets/images/'.$product->image) }}" alt="{{ $product->name }}">
         </div>
         <div class="col-lg-6">
             <span class="badge rounded-pill text-bg-light border px-3 py-2 mb-3">{{ $product->category }}</span>
@@ -45,7 +45,7 @@
                 <span class="small text-secondary"><span class="text-success me-1">&#10003;</span> Desain pilihan Arifki Fashion</span>
             </div>
             <div class="d-flex flex-wrap gap-3">
-                <button type="button" class="btn btn-brand rounded-pill px-4 py-2" data-add-to-cart data-product-id="{{ $product->id }}" data-product-name="{{ $product->name }}">Tambah ke keranjang</button>
+                <a class="btn btn-brand rounded-pill px-4 py-2" href="https://wa.me/6283835302610?text={{ rawurlencode('Halo Arifki Fashion, saya ingin bertanya tentang '.$product->name.'.') }}" target="_blank" rel="noopener noreferrer">Tanya via WhatsApp</a>
                 <a href="{{ route('products.index') }}" class="btn btn-outline-dark rounded-pill px-4 py-2">Kembali ke koleksi</a>
             </div>
         </div>
@@ -62,7 +62,7 @@
                     <div class="col">
                         <article class="card product-card">
                             <a href="{{ route('products.show', $relatedProduct) }}" class="text-decoration-none">
-                                <img src="{{ asset('assets/images/'.$relatedProduct->image) }}" class="card-img-top" alt="{{ $relatedProduct->name }}">
+                                <img src="{{ str_starts_with($relatedProduct->image, 'products/') ? asset('storage/'.$relatedProduct->image) : asset('assets/images/'.$relatedProduct->image) }}" class="card-img-top" alt="{{ $relatedProduct->name }}">
                             </a>
                             <div class="card-body d-flex flex-column">
                                 <span class="product-category mb-2">{{ $relatedProduct->category }}</span>
@@ -70,7 +70,7 @@
                                     <a href="{{ route('products.show', $relatedProduct) }}" class="text-decoration-none text-dark">{{ $relatedProduct->name }}</a>
                                 </h3>
                                 <p class="product-price mb-3">Rp{{ number_format((float) $relatedProduct->price, 0, ',', '.') }}</p>
-                                <button type="button" class="btn btn-outline-dark rounded-pill mt-auto" data-add-to-cart data-product-id="{{ $relatedProduct->id }}" data-product-name="{{ $relatedProduct->name }}">Tambah</button>
+                                <a href="{{ route('products.show', $relatedProduct) }}" class="btn btn-outline-dark rounded-pill mt-auto">Lihat detail</a>
                             </div>
                         </article>
                     </div>

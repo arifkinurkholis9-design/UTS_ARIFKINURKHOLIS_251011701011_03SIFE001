@@ -15,6 +15,24 @@ class ExampleTest extends TestCase
         $this->get('/')->assertRedirect(route('products.index'));
     }
 
+    public function test_public_pages_do_not_expose_admin_mutation_controls(): void
+    {
+        $this->get(route('products.index'))
+            ->assertOk()
+            ->assertDontSee('Tambah Produk')
+            ->assertDontSee('Hapus');
+    }
+
+    public function test_about_page_displays_static_information_without_product_data(): void
+    {
+        $this->get(route('about'))
+            ->assertOk()
+            ->assertSee('Tentang Arifki Fashion')
+            ->assertSee('Dibuat untuk keseharian')
+            ->assertSee('Ada yang ingin ditanyakan?')
+            ->assertSee('https://wa.me/6283835302610');
+    }
+
     public function test_catalog_displays_seeded_products_and_can_be_filtered(): void
     {
         $this->seed();
@@ -25,7 +43,9 @@ class ExampleTest extends TestCase
             ->assertSee('Kemeja Linen Senja')
             ->assertSee('kemeja linen senja.jpeg')
             ->assertSee('Chat via WhatsApp')
-            ->assertSee('https://wa.me/6283835302610');
+            ->assertSee('https://wa.me/6283835302610')
+            ->assertDontSee('data-add-to-cart')
+            ->assertDontSee('localStorage');
 
         $this->assertSame(
             't_shirt_ettential.jpeg',
@@ -44,18 +64,15 @@ class ExampleTest extends TestCase
 
     public function test_product_detail_displays_product_information(): void
     {
-        $product = Product::create([
-            'name' => 'T-Shirt Uji',
-            'description' => 'Kaos nyaman untuk sehari-hari.',
-            'price' => 150000,
-            'image' => 'tshirt-essential.svg',
-            'category' => 'Atasan',
-        ]);
+        $this->seed();
+        $product = Product::query()->where('name', 'T-Shirt Essential')->firstOrFail();
 
         $this->get(route('products.show', $product))
             ->assertOk()
-            ->assertSee('T-Shirt Uji')
-            ->assertSee('Kaos nyaman untuk sehari-hari.')
-            ->assertSee('Rp150.000');
+            ->assertSee('T-Shirt Essential')
+            ->assertSee('Kaos katun combed premium')
+            ->assertSee('Rp149.000')
+            ->assertDontSee('data-add-to-cart')
+            ->assertDontSee('localStorage');
     }
 }

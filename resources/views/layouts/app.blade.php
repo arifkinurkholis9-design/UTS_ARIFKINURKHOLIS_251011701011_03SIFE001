@@ -46,7 +46,6 @@
         .detail-image { width: 100%; max-height: 620px; object-fit: cover; border-radius: 1rem; background: var(--cream); }
         .detail-spec { background: var(--cream); border: 1px solid var(--line); border-radius: .9rem; padding: .9rem 1rem; }
         .detail-spec-label { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .25rem; }
-        .cart-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; height: 1.5rem; padding: 0 .35rem; border-radius: 999px; background: var(--green); color: #fff; font-size: .72rem; font-weight: 700; margin-left: .4rem; }
         footer { border-top: 1px solid var(--line); color: var(--muted); }
     </style>
     @stack('styles')
@@ -64,8 +63,12 @@
             <div class="collapse navbar-collapse" id="mainNavigation">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                     <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Koleksi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}#tentang">Tentang</a></li>
-                    <li class="nav-item"><a class="nav-link position-relative" href="{{ route('products.index') }}#produk">Keranjang <span class="cart-badge" data-cart-count>0</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">Tentang</a></li>
+                    @if(session('admin_logged_in'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a></li>
+                    @else
+                        <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">Login Admin</a></li>
+                    @endif
                     <li class="nav-item"><a class="btn btn-brand rounded-pill px-4 mt-2 mt-lg-0" href="{{ route('products.index') }}#produk">Jelajahi produk</a></li>
                 </ul>
             </div>
@@ -87,70 +90,7 @@
         </div>
     </footer>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
-            <div class="d-flex">
-                <div class="toast-body" id="cartToastBody">Produk ditambahkan ke keranjang.</div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
-    </div>
-
     <script src="{{ asset('Bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const cartKey = 'arifki-cart';
-            const toastEl = document.getElementById('cartToast');
-            const toastBody = document.getElementById('cartToastBody');
-            const cartCountEls = document.querySelectorAll('[data-cart-count]');
-
-            function getCart() {
-                try {
-                    const raw = localStorage.getItem(cartKey);
-                    return raw ? JSON.parse(raw) : {};
-                } catch (error) {
-                    return {};
-                }
-            }
-
-            function saveCart(cart) {
-                localStorage.setItem(cartKey, JSON.stringify(cart));
-            }
-
-            function updateCartCount() {
-                const cart = getCart();
-                const total = Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
-
-                cartCountEls.forEach((element) => {
-                    element.textContent = total;
-                });
-            }
-
-            function showToast(message) {
-                if (!toastEl || !toastBody) {
-                    return;
-                }
-
-                toastBody.textContent = message;
-                const toast = new bootstrap.Toast(toastEl);
-                toast.show();
-            }
-
-            document.querySelectorAll('[data-add-to-cart]').forEach((button) => {
-                button.addEventListener('click', function () {
-                    const productId = button.dataset.productId;
-                    const productName = button.dataset.productName || 'Produk';
-                    const cart = getCart();
-                    cart[productId] = (cart[productId] || 0) + 1;
-                    saveCart(cart);
-                    updateCartCount();
-                    showToast(productName + ' ditambahkan ke keranjang.');
-                });
-            });
-
-            updateCartCount();
-        });
-    </script>
     @stack('scripts')
 </body>
 </html>
