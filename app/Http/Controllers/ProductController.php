@@ -37,14 +37,42 @@ class ProductController extends Controller
             ->paginate(8)
             ->withQueryString();
 
+        $articles = Article::query()->where('is_published', true)->latest()->limit(3)->get();
+
+        if ($articles->isEmpty()) {
+            $articles = collect([
+                (object) [
+                    'title' => 'Gaya Skena Keren yang Tetap Nyaman',
+                    'excerpt' => 'Mix outer, denim, kaos essential, dan warna gelap untuk look skena yang confident dan tetap nyaman.',
+                    'image' => 'assets/images/outer kanvas kota.jpeg',
+                ],
+                (object) [
+                    'title' => 'Pakaian Esensial untuk Aktivitas Harian',
+                    'excerpt' => 'Pilihan pakaian sederhana yang nyaman, mudah dipadukan, dan cocok untuk berbagai kegiatan.',
+                    'image' => 'assets/images/metal.jpeg',
+                ],
+            ]);
+        }
+
+        $galleries = Gallery::query()->latest()->limit(8)->get();
+
+        if ($galleries->isEmpty()) {
+            $galleries = collect([
+                (object) ['title' => 'Outer Kanvas Kota', 'description' => 'Layer skena hitam untuk gaya kasual berkarakter.', 'image' => 'assets/images/outer kanvas kota.jpeg'],
+                (object) ['title' => 'Denim Klasik', 'description' => 'Denim bold yang mudah dipadukan untuk look harian.', 'image' => 'assets/images/denim_klasik.jpeg'],
+                (object) ['title' => 'Knitwear Awan', 'description' => 'Sweater hangat dengan vibe streetwear yang nyaman.', 'image' => 'assets/images/knitwear awan.jpeg'],
+                (object) ['title' => 'T-Shirt Essential', 'description' => 'Kaos dasar yang jadi fondasi outfit skena modern.', 'image' => 'assets/images/t_shirt_ettential.jpeg'],
+            ]);
+        }
+
         return view('products.index', [
             'products' => $products,
             'categories' => Product::query()->select('category')->distinct()->orderBy('category')->pluck('category'),
             'selectedCategory' => $request->string('category')->toString(),
             'search' => $request->string('search')->toString(),
             'sort' => $sort,
-            'articles' => Article::query()->where('is_published', true)->latest()->limit(3)->get(),
-            'galleries' => Gallery::query()->latest()->limit(8)->get(),
+            'articles' => $articles,
+            'galleries' => $galleries,
         ]);
     }
 
