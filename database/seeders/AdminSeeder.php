@@ -46,7 +46,7 @@ class AdminSeeder extends Seeder
                 'title' => 'Pakaian Esensial untuk Aktivitas Harian',
                 'excerpt' => 'Pilihan pakaian sederhana yang nyaman, mudah dipadukan, dan cocok untuk berbagai kegiatan.',
                 'content' => 'Arifki Fashion menghadirkan koleksi pakaian esensial dengan potongan nyaman dan desain sederhana. Setiap produk dipilih agar mudah dipadukan dan dapat digunakan berulang kali.',
-                'image' => 'assets/images/metal.jpeg',
+                'image' => 'assets/images/Pink Graphic T-shirt.jfif',
                 'is_published' => true,
             ]
         );
@@ -57,16 +57,19 @@ class AdminSeeder extends Seeder
                 'title' => 'Gaya Skena Keren yang Tetap Nyaman',
                 'excerpt' => 'Mix outer, denim, kaos grafis, dan aksesori gelap untuk look skena yang confident dan tetap nyaman.',
                 'content' => 'Sentuhan skena hadir lewat outer tebal, denim klasik, kaos essential, dan warna gelap yang berkarakter. Padukan oversized tee dengan celana chino atau denim, tambahkan outer kanvas sebagai finishing, lalu pilih sepatu favorit untuk tampil santai tapi tetap keren.',
-                'image' => 'assets/images/outer kanvas kota.jpeg',
+                'image' => 'assets/images/zingj.jfif',
                 'is_published' => true,
             ]
         );
 
         $galleries = [
-            ['title' => 'Outer Kanvas Kota', 'description' => 'Layer skena hitam untuk gaya kasual berkarakter.', 'image' => 'assets/images/outer kanvas kota.jpeg'],
-            ['title' => 'Denim Klasik', 'description' => 'Denim bold yang mudah dipadukan untuk look harian.', 'image' => 'assets/images/denim_klasik.jpeg'],
-            ['title' => 'Knitwear Awan', 'description' => 'Sweater hangat dengan vibe streetwear yang nyaman.', 'image' => 'assets/images/knitwear awan.jpeg'],
-            ['title' => 'T-Shirt Essential', 'description' => 'Kaos dasar yang jadi fondasi outfit skena modern.', 'image' => 'assets/images/t_shirt_ettential.jpeg'],
+            ['title' => 'T-Shirt Skena', 'description' => 'Kaos round neck bergaya streetwear.', 'image' => 'assets/images/zingj.jfif'],
+            ['title' => 'Pink Graphic Tee', 'description' => 'Graphic tee warna cerah untuk look kasual.', 'image' => 'assets/images/Pink Graphic T-shirt.jfif'],
+            ['title' => 'Slogan Tee', 'description' => 'Kaos lengan pendek dengan detail slogan.', 'image' => 'assets/images/Men\'s Slogan Print Round Neck Short Sleeve T-ShirtI discovered amazing products on SHEIN_com, come check them out!.jfif'],
+            ['title' => 'Streetwear Pick 1', 'description' => 'Pilihan tee skena yang mudah dipadukan.', 'image' => 'assets/images/download (1).jfif'],
+            ['title' => 'Streetwear Pick 2', 'description' => 'Gaya santai dengan sentuhan urban.', 'image' => 'assets/images/download (2).jfif'],
+            ['title' => 'Streetwear Pick 3', 'description' => 'Tampilan kasual untuk aktivitas harian.', 'image' => 'assets/images/download (3).jfif'],
+            ['title' => 'Streetwear Pick 4', 'description' => 'Outfit skena favorit yang tetap nyaman.', 'image' => 'assets/images/download (4).jfif'],
         ];
 
         foreach ($galleries as $gallery) {

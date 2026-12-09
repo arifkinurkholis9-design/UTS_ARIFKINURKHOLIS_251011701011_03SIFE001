@@ -44,12 +44,12 @@ class ProductController extends Controller
                 (object) [
                     'title' => 'Gaya Skena Keren yang Tetap Nyaman',
                     'excerpt' => 'Mix outer, denim, kaos essential, dan warna gelap untuk look skena yang confident dan tetap nyaman.',
-                    'image' => 'assets/images/outer kanvas kota.jpeg',
+                    'image' => 'assets/images/zingj.jfif',
                 ],
                 (object) [
                     'title' => 'Pakaian Esensial untuk Aktivitas Harian',
                     'excerpt' => 'Pilihan pakaian sederhana yang nyaman, mudah dipadukan, dan cocok untuk berbagai kegiatan.',
-                    'image' => 'assets/images/metal.jpeg',
+                    'image' => 'assets/images/Pink Graphic T-shirt.jfif',
                 ],
             ]);
         }
@@ -58,10 +58,13 @@ class ProductController extends Controller
 
         if ($galleries->isEmpty()) {
             $galleries = collect([
-                (object) ['title' => 'Outer Kanvas Kota', 'description' => 'Layer skena hitam untuk gaya kasual berkarakter.', 'image' => 'assets/images/outer kanvas kota.jpeg'],
-                (object) ['title' => 'Denim Klasik', 'description' => 'Denim bold yang mudah dipadukan untuk look harian.', 'image' => 'assets/images/denim_klasik.jpeg'],
-                (object) ['title' => 'Knitwear Awan', 'description' => 'Sweater hangat dengan vibe streetwear yang nyaman.', 'image' => 'assets/images/knitwear awan.jpeg'],
-                (object) ['title' => 'T-Shirt Essential', 'description' => 'Kaos dasar yang jadi fondasi outfit skena modern.', 'image' => 'assets/images/t_shirt_ettential.jpeg'],
+                (object) ['title' => 'T-Shirt Skena', 'description' => 'Kaos round neck bergaya streetwear.', 'image' => 'assets/images/zingj.jfif'],
+                (object) ['title' => 'Pink Graphic Tee', 'description' => 'Graphic tee warna cerah untuk look kasual.', 'image' => 'assets/images/Pink Graphic T-shirt.jfif'],
+                (object) ['title' => 'Slogan Tee', 'description' => 'Kaos lengan pendek dengan detail slogan.', 'image' => 'assets/images/Men\'s Slogan Print Round Neck Short Sleeve T-ShirtI discovered amazing products on SHEIN_com, come check them out!.jfif'],
+                (object) ['title' => 'Streetwear Pick 1', 'description' => 'Pilihan tee skena yang mudah dipadukan.', 'image' => 'assets/images/download (1).jfif'],
+                (object) ['title' => 'Streetwear Pick 2', 'description' => 'Gaya santai dengan sentuhan urban.', 'image' => 'assets/images/download (2).jfif'],
+                (object) ['title' => 'Streetwear Pick 3', 'description' => 'Tampilan kasual untuk aktivitas harian.', 'image' => 'assets/images/download (3).jfif'],
+                (object) ['title' => 'Streetwear Pick 4', 'description' => 'Outfit skena favorit yang tetap nyaman.', 'image' => 'assets/images/download (4).jfif'],
             ]);
         }
 
