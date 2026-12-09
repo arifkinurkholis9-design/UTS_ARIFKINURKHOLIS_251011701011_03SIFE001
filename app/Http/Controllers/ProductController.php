@@ -54,7 +54,11 @@ class ProductController extends Controller
             ]);
         }
 
-        $galleries = Gallery::query()->latest()->limit(8)->get();
+        $galleries = Gallery::query()
+            ->where('image', 'like', 'assets/images/%')
+            ->latest()
+            ->limit(7)
+            ->get();
 
         if ($galleries->isEmpty()) {
             $galleries = collect([
