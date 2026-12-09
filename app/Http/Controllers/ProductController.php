@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Article;
+use App\Models\Gallery;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -41,6 +43,8 @@ class ProductController extends Controller
             'selectedCategory' => $request->string('category')->toString(),
             'search' => $request->string('search')->toString(),
             'sort' => $sort,
+            'articles' => Article::query()->where('is_published', true)->latest()->limit(3)->get(),
+            'galleries' => Gallery::query()->latest()->limit(8)->get(),
         ]);
     }
 

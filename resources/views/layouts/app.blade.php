@@ -46,6 +46,11 @@
         .detail-image { width: 100%; max-height: 620px; object-fit: cover; border-radius: 1rem; background: var(--cream); }
         .detail-spec { background: var(--cream); border: 1px solid var(--line); border-radius: .9rem; padding: .9rem 1rem; }
         .detail-spec-label { display: block; color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .25rem; }
+        .gallery-card { position: relative; height: 100%; min-height: 260px; overflow: hidden; border-radius: 1rem; background: var(--cream); }
+        .gallery-card img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; transition: transform .35s ease; }
+        .gallery-card:hover img { transform: scale(1.04); }
+        .gallery-card figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: .15rem; padding: 2.5rem 1rem 1rem; color: #fff; background: linear-gradient(transparent, rgba(20, 25, 23, .88)); }
+        .gallery-card figcaption span { font-size: .78rem; opacity: .85; }
         footer { border-top: 1px solid var(--line); color: var(--muted); }
     </style>
     @stack('styles')
@@ -63,6 +68,8 @@
             <div class="collapse navbar-collapse" id="mainNavigation">
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                     <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Koleksi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}#artikel">Artikel</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}#galeri">Galeri</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">Tentang</a></li>
                     @if(session('admin_logged_in'))
                         <li class="nav-item"><a class="nav-link" href="{{ route('admin.dashboard') }}">Admin</a></li>

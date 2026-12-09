@@ -120,6 +120,65 @@
         @endif
     </section>
 
+    @if ($articles->isNotEmpty())
+        <section id="artikel" class="mb-5">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+                <div>
+                    <p class="eyebrow mb-2">Cerita & inspirasi</p>
+                    <h2 class="section-title display-6 mb-1">Artikel terbaru</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                @foreach ($articles as $article)
+                    <div class="col-lg-6">
+                        <article class="card product-card h-100">
+                            @if ($article->image)
+                                <img
+                                    src="{{ str_starts_with($article->image, 'assets/') ? asset($article->image) : asset('storage/'.$article->image) }}"
+                                    class="card-img-top"
+                                    alt="{{ $article->title }}"
+                                >
+                            @endif
+                            <div class="card-body p-4">
+                                <h3 class="h4 section-title">{{ $article->title }}</h3>
+                                <p class="text-secondary mb-0">{{ $article->excerpt }}</p>
+                            </div>
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
+    @if ($galleries->isNotEmpty())
+        <section id="galeri" class="mb-5">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 mb-4">
+                <div>
+                    <p class="eyebrow mb-2">Tampilan favorit</p>
+                    <h2 class="section-title display-6 mb-1">Galeri gaya skena</h2>
+                </div>
+            </div>
+            <div class="row g-3 gallery-grid">
+                @foreach ($galleries as $gallery)
+                    <div class="col-6 col-lg-3">
+                        <figure class="gallery-card mb-0">
+                            <img
+                                src="{{ str_starts_with($gallery->image, 'assets/') ? asset($gallery->image) : asset('storage/'.$gallery->image) }}"
+                                alt="{{ $gallery->title }}"
+                            >
+                            <figcaption>
+                                <strong>{{ $gallery->title }}</strong>
+                                @if ($gallery->description)
+                                    <span>{{ $gallery->description }}</span>
+                                @endif
+                            </figcaption>
+                        </figure>
+                    </div>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <section id="tentang" class="rounded-4 p-4 p-lg-5" style="background: var(--cream)">
         <div class="row align-items-center g-3">
             <div class="col-lg-8">
