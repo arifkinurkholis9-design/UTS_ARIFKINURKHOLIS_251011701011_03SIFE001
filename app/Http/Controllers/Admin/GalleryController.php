@@ -49,7 +49,9 @@ class GalleryController extends Controller
         ]);
 
         if ($request->hasFile('image')) {
-            Storage::disk('public')->delete($gallery->image);
+            if ($gallery->image && ! str_starts_with($gallery->image, 'assets/')) {
+                Storage::disk('public')->delete($gallery->image);
+            }
             $validated['image'] = $request->file('image')->store('galleries', 'public');
         }
 
@@ -60,7 +62,7 @@ class GalleryController extends Controller
 
     public function destroy(Gallery $gallery): RedirectResponse
     {
-        if ($gallery->image) {
+        if ($gallery->image && ! str_starts_with($gallery->image, 'assets/')) {
             Storage::disk('public')->delete($gallery->image);
         }
         $gallery->delete();

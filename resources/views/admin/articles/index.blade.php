@@ -12,7 +12,16 @@
                 <tbody>
                     @forelse($articles as $article)
                         <tr>
-                            <td>@if($article->image)<img src="{{ asset('storage/'.$article->image) }}" alt="">@else-@endif</td>
+                            <td>
+                                @if($article->image)
+                                    <img
+                                        src="{{ str_starts_with($article->image, 'assets/') ? asset($article->image) : Storage::disk('public')->url($article->image) }}"
+                                        alt="{{ $article->title }}"
+                                    >
+                                @else
+                                    -
+                                @endif
+                            </td>
                             <td>{{ $article->title }}</td>
                             <td><span class="badge {{ $article->is_published ? 'text-bg-success' : 'text-bg-secondary' }}">{{ $article->is_published ? 'Publik' : 'Draft' }}</span></td>
                             <td>{{ $article->created_at->format('d/m/Y') }}</td>

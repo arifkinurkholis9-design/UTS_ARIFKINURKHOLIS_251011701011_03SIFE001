@@ -25,7 +25,7 @@
                     <label class="form-label" for="image">Gambar</label>
                     <input id="image" class="form-control" type="file" name="image" accept="image/jpeg,image/png,image/webp">
                     @error('image')<div class="text-danger small">{{ $message }}</div>@enderror
-                    @if($article->image)<img src="{{ asset('storage/'.$article->image) }}" alt="" class="mt-2 rounded" width="160">@endif
+                    @if($article->image)<img src="{{ str_starts_with($article->image, 'assets/') ? asset($article->image) : Storage::disk('public')->url($article->image) }}" alt="" class="mt-2 rounded" width="160">@endif
                 </div>
                 <div class="form-check mb-4">
                     <input id="is_published" class="form-check-input" type="checkbox" name="is_published" value="1" @checked(old('is_published', $article->is_published))>

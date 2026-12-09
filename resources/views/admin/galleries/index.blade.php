@@ -9,7 +9,12 @@
                 <tbody>
                     @forelse($galleries as $gallery)
                         <tr>
-                            <td><img src="{{ asset('storage/'.$gallery->image) }}" alt=""></td>
+                            <td>
+                                <img
+                                    src="{{ str_starts_with($gallery->image, 'assets/') ? asset($gallery->image) : asset('storage/'.$gallery->image) }}"
+                                    alt="{{ $gallery->title }}"
+                                >
+                            </td>
                             <td>{{ $gallery->title }}</td><td>{{ $gallery->description }}</td>
                             <td>
                                 <a class="btn btn-sm btn-outline-primary" href="{{ route('admin.galleries.edit', $gallery) }}">Ubah</a>
